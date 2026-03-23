@@ -641,6 +641,9 @@ namespace MouseWithoutBorders.Class
         [DllImport("user32.dll", EntryPoint = "LockWorkStation", SetLastError = true)]
         internal static extern uint LockWorkStation();
 
+        [DllImport("sas.dll", SetLastError = true)]
+        internal static extern void SendSAS([MarshalAs(UnmanagedType.Bool)] bool asUser);
+
         // [DllImport("user32.dll")]
         // internal static extern void keybd_event(byte bVk, byte bScan, UInt32 dwFlags, int dwExtraInfo);
         [DllImport("user32.dll")]

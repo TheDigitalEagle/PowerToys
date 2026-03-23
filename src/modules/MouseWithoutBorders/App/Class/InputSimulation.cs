@@ -10,10 +10,10 @@
 //     2009-... modified by Truong Do (TruongDo).
 //     2023- Included in PowerToys.
 // </history>
+using System;
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Runtime.InteropServices;
-using System.ServiceProcess;
 using System.Threading.Tasks;
 
 using Microsoft.PowerToys.Settings.UI.Library;
@@ -463,7 +463,16 @@ namespace MouseWithoutBorders.Class
                         if (ctrlDown && altDown)
                         {
                             ctrlDown = altDown = false;
-                            new ServiceController("MouseWithoutBordersSvc").Start(Args);
+                            eatKey = true;
+                            InitAndCleanup.ReleaseAllKeys();
+                            try
+                            {
+                                NativeMethods.SendSAS(false);
+                            }
+                            catch (Exception ex)
+                            {
+                                Logger.Log($"SendSAS failed: {ex.Message}");
+                            }
                         }
 
                         break;
